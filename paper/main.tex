@@ -426,13 +426,13 @@ schedule and starting state,
 Thus \(M_n/h_n\to1\) in probability, uniformly over the schedules. This
 asserts the sharp leading constant; it does not assert a second-order
 extreme-value distribution or convergence of the normalized maximum in
-L¹ or L².
+\(L^1\) or \(L^2\).
 
 \textbf{Theorem 3 (finite time-bin occupancy).} Fix an integer
 \(d\ge1\). Partition the positive times into any deterministic bins
 \(B_1,\ldots,B_d\), permitting empty and interleaved bins, and let
-\(\lambda_i=|B_i|/n\). The partition may depend on n and on the fixed
-schedule but is fixed before the random ordering. Put
+\(\lambda_i=|B_i|/n\). The partition may depend on \(n\) and on the
+fixed schedule but is fixed before the random ordering. Put
 
 \[
 \begin{aligned}
@@ -442,8 +442,9 @@ Q_{n,B}(x)&=\prod_{i=1}^d e^{-\lambda_i}\frac{\lambda_i^{x_i}}{x_i!}.
 \end{aligned}
 \]
 
-For every ε\textgreater0 there exists N\textgreater0 depending only on d
-and ε such that for every n≥N, every schedule, and every such partition,
+For every \(\varepsilon>0\) there exists \(N>0\) depending only on \(d\)
+and \(\varepsilon\) such that for every \(n\ge N\), every schedule, and
+every such partition,
 
 \[
 \mathbb E\left[\sum_{x\in\{0,\ldots,n\}^d}
@@ -451,30 +452,37 @@ and ε such that for every n≥N, every schedule, and every such partition,
 \]
 
 This is the \textbf{literal} Lean contract. It is mathematically
-equivalent to E{[}TV(P\_\{n,B\},⊗\_i Pois(λ\_i)){]}≤ε: both laws are
-normalized, P has support in the displayed finite box, and outside it
-P−Q≤0. The sum of positive excesses therefore equals the supremum of
-absolute event-probability differences, attained on \{P\textgreater Q\}.
-Unlike the base scalar histogram theorem, this vector event-supremum
-identity has not separately been exported as a Lean theorem. The checked
-conclusion uses the exact positive-excess expression, not an
-approximation that discards the Poisson tail.
+equivalent to
+
+\[
+\mathbb E\left[d_{\rm TV}\left(P_{n,B},\bigotimes_i\operatorname{Pois}(\lambda_i)\right)\right]\le\varepsilon.
+\]
+
+Indeed, both laws are normalized, \(P_{n,B}\) has support in the
+displayed finite box, and outside it \(P_{n,B}-Q_{n,B}\le0\). The sum of
+positive excesses therefore equals the supremum of absolute
+event-probability differences, attained on
+\(\{x:P_{n,B}(x)>Q_{n,B}(x)\}\). Unlike the base scalar histogram
+theorem, this vector event-supremum identity has not separately been
+exported as a Lean theorem. The checked conclusion uses the exact
+positive-excess expression, not an approximation that discards the
+Poisson tail.
 
 The result concerns the \textbf{empirical} law over all sites, and
 compares against a moving product law even when the bin proportions have
 no limit. For interval partitions it describes the increments of a
 typical site's local counting process at any fixed finite set of times.
 It does not identify the full-time law of every prescribed site,
-establish a process-space Wasserstein theorem, or allow d to grow with
-n.
+establish a process-space Wasserstein theorem, or allow \(d\) to grow
+with \(n\).
 
-Both results use canonical Fin n state/color sets in Lean. Relabeling
-arbitrary finite sets by independent bijections preserves all relevant
-counts and the full ordering law (as in the base manuscript). The exact
-stronger declarations use canonical labels; the corresponding separately
-named relabeled or finite-group stronger corollaries have not been
-exported. At the mathematical level, group multiplication with start
-identity is an immediate specialization, without commutativity.
+Both results use canonical \(\mathrm{Fin}\,n\) state/color sets in Lean.
+Relabeling arbitrary finite sets by independent bijections preserves all
+relevant counts and the full ordering law (as in the base manuscript).
+The exact stronger declarations use canonical labels; the corresponding
+separately named relabeled or finite-group stronger corollaries have not
+been exported. At the mathematical level, group multiplication with
+start identity is an immediate specialization, without commutativity.
 
 \subsection{7. Proof of Theorem 2: maximum
 load}\label{proof-of-theorem-2-maximum-load}
@@ -483,33 +491,35 @@ load}\label{proof-of-theorem-2-maximum-load}
 by half
 time}\label{the-lower-tail-enough-heavily-visited-sites-already-by-half-time}
 
-Work first at m=floor(n/2). The four-slot exposure argument of the base
-manuscript gives uniform quantitative moment bounds for the
+Work first at \(m=\lfloor n/2\rfloor\). The four-slot exposure argument
+of the base manuscript gives uniform quantitative moment bounds for the
 \textbf{actual} walk. For fixed sites and chosen moment orders, the
 proof counts distinct labeled time allocations and splits them by
 whether an initial or consecutive observation gap has length less than
 four. The remaining suffix has linear size. The four-slot bridge and the
-rare-event duplicate correction yield explicit errors as functions of n
-and the \emph{total} order; these are not merely limits for each fixed
-order.
+rare-event duplicate correction yield explicit errors as functions of
+\(n\) and the \emph{total} order; these are not merely limits for each
+fixed order.
 
-For target k\textgreater0, define the nonnegative witness Z=Σ\_v
-binom(L\_m(v),k). The event Z=0 is exactly the absence of a site with at
-least k visits at half time; the corresponding full-time absence is a
-subset. Put p\_k=2\^{}\{-k\}/k!, the Poisson(1/2) binomial moment. The
-one-site witness mean is compared with p\_k and the distinct-site cross
-moment with p\_k². The same-site diagonal is controlled by
+For target \(k>0\), define the nonnegative witness
+\(Z=\sum_v\binom{L_m(v)}{k}\). The event \(Z=0\) is exactly the absence
+of a site with at least \(k\) visits at half time; the corresponding
+full-time absence is a subset. Put \(p_k=2^{-k}/k!\), the
+\(\operatorname{Pois}(1/2)\) binomial moment. The one-site witness mean
+is compared with \(p_k\) and the distinct-site cross moment with
+\(p_k^2\). The same-site diagonal is controlled by
 
 \[
 \binom{x}{k}^2\le 16^k\bigl(\binom{x}{k}+\binom{x}{2k}\bigr).
 \]
 
 The second-moment estimate bounds the failure probability using the
-squared deviation of Z from np\_k. In the formal proof the scalar errors
-for orders k and 2k are explicitly controlled relative to p\_k and
-p\_k². More precisely, write E\_n(R)=335 R²4\^{}R/√n.~Subject to k≥1,
-n\textgreater12+4(4·2k)² and the lower-order cutoff (implied by this
-one), and E\_n(2k)≤1, the proved bound is
+squared deviation of \(Z\) from \(np_k\). In the formal proof the scalar
+errors for orders \(k\) and \(2k\) are explicitly controlled relative to
+\(p_k\) and \(p_k^2\). More precisely, write
+\(E_n(R)=335R^2 4^R/\sqrt n\). Subject to \(k\ge1\),
+\(n>12+4(4\cdot2k)^2\) and the lower-order cutoff (implied by this one),
+and \(E_n(2k)\le1\), the proved bound is
 
 \[
 \Pr(M_n<k)\le \frac{4(32k)^k}{n}+3E_n(2k).
@@ -521,10 +531,11 @@ sites. The cutoffs and the constants can be traced in
 \texttt{ExtremeLowerFinite}, \texttt{ExtremeLowerFull} and
 \texttt{ExtremeLowerTwoTerms}.
 
-Now set c=min(ε/4,1/8)\textgreater0 and k=floor((1−2c)h\_n). For
-sufficiently large n, k≥(1−ε)h\_n and the cutoffs hold. Let T=log n and
-y=log T. Since k≤(1−2c)T/y, eventually k log(32k)≤(1−c)T, and
-(2k)²4\^{}\{2k\}≤exp(T/4). Consequently
+Now set \(c=\min(\varepsilon/4,1/8)>0\) and
+\(k=\lfloor(1-2c)h_n\rfloor\). For sufficiently large \(n\),
+\(k\ge(1-\varepsilon)h_n\) and the cutoffs hold. Let \(T=\log n\) and
+\(y=\log T\). Since \(k\le(1-2c)T/y\), eventually
+\(k\log(32k)\le(1-c)T\), and \((2k)^2 4^{2k}\le\exp(T/4)\). Consequently
 
 \[
 \Pr(M_n<(1-\varepsilon)h_n)
@@ -533,16 +544,17 @@ y=log T. Since k≤(1−2c)T/y, eventually k log(32k)≤(1−c)T, and
 
 The proof makes these eventually valid inequalities explicit in the Lean
 declaration \texttt{lowerClaim} (module \texttt{ExtremeLowerLimit}). In
-particular, the growing k is justified by the variable-order bound, not
-by an interchange of fixed-order limits.
+particular, the growing \(k\) is justified by the variable-order bound,
+not by an interchange of fixed-order limits.
 
 \subsubsection{7.2 The upper tail: split the endpoint and use two
 tilts}\label{the-upper-tail-split-the-endpoint-and-use-two-tilts}
 
-For a fixed target v, after exposing k colors, the row bijection makes
-at most one of the n−k remaining colors hit v next. The weighted version
-of this fact is proved by swaps of the unexposed positions in the
-uniform full-ordering space. For q≥1 and m≤n it gives
+For a fixed target \(v\), after exposing \(k\) colors, the row bijection
+makes at most one of the \(n-k\) remaining colors hit \(v\) next. The
+weighted version of this fact is proved by swaps of the unexposed
+positions in the uniform full-ordering space. For \(q\ge1\) and
+\(m\le n\) it gives
 
 \[
 \mathbb E[q^{L_m(v)}]\le
@@ -550,17 +562,17 @@ uniform full-ordering space. For q≥1 and m≤n it gives
 \]
 
 This bound allows dependence of the next hit on the whole prefix; no
-independence assumption is used. Directly using it at m=n would give a
-bound too weak for the desired leading constant.
+independence assumption is used. Directly using it at \(m=n\) would give
+a bound too weak for the desired leading constant.
 
-Retain a short terminal reserve of r colors. Reverse the last r steps by
-inverting each column permutation and reversing time and the color
-ordering. The reverse-state start is the random forward terminal state.
-To avoid incorrectly conditioning on that start, bound the reverse
-contribution by a union over \textbf{all n² deterministic start-target
-pairs} and use the permutation reversal bijection. For a forward budget
-\(b\) and reversed budget \(\ell\), the exact endpoint correction gives
-the event containment
+Retain a short terminal reserve of \(r\) colors. Reverse the last \(r\)
+steps by inverting each column permutation and reversing time and the
+color ordering. The reverse-state start is the random forward terminal
+state. To avoid incorrectly conditioning on that start, bound the
+reverse contribution by a union over all \(n^2\) deterministic
+start-target pairs and use the permutation reversal bijection. For a
+forward budget \(b\) and reversed budget \(\ell\), the exact endpoint
+correction gives the event containment
 
 \[
 \{M_n>b+\ell+1\}\subset
@@ -570,8 +582,8 @@ the event containment
 
 The extra one handles the terminal visit; neither endpoint is silently
 dropped. Apply the generating function bound and exponential Markov
-inequality with q and u, respectively. For 0\textless r\textless n and
-q,u≥1,
+inequality with \(q\) and \(u\), respectively. For \(0<r<n\) and
+\(q,u\ge1\),
 
 \[
 \Pr(M_n>b+\ell+1)\le
@@ -579,11 +591,12 @@ n\frac{\exp((q-1)\log(n/r))}{q^{b+1}}+
 n^2\frac{\exp((u-1)r/(n-r))}{u^{\ell+1}}.
 \]
 
-The first harmonic sum is bounded by log(n/r), the reverse one by
-r/(n−r). These finite bounds are verified in \texttt{ExtremeUpper},
+The first harmonic sum is bounded by \(\log(n/r)\), the reverse one by
+\(r/(n-r)\). These finite bounds are verified in \texttt{ExtremeUpper},
 \texttt{ExtremeUpperHazard}, and \texttt{ExtremeUpperEnvelope}.
 
-Choose c=min(ε/8,1/8)\textgreater0, K=4/c, T=log n, y=log T. Let
+Choose \(c=\min(\varepsilon/8,1/8)>0\), \(K=4/c\), \(T=\log n\),
+\(y=\log T\). Let
 
 \[
 q=e^{(1-c)y},\quad u=e^{Ky},\quad r=\lceil e^{T-Ky}\rceil,\quad
@@ -592,12 +605,13 @@ b=\lfloor(1+4c)h_n\rfloor,\quad \ell=\lfloor ch_n\rfloor.
 
 Eventually \(Ky\le ce^{cy}\), \(r\le n/2\), and
 \(b+\ell+1\le(1+\varepsilon)h_n\). Substitution bounds the first
-exponential term by e\^{}\{-cT\}, the second by e\^{}\{4−2T\}. Thus the
-probability of M\_n\textgreater(1+ε)h\_n tends to zero uniformly. This
+exponential term by \(e^{-cT}\), the second by \(e^{4-2T}\). Thus the
+probability of \(M_n>(1+\varepsilon)h_n\) tends to zero uniformly. This
 is the explicit choice in \texttt{ExtremeUpperLimit.upperClaim}. Finally
 \texttt{ExtremeMain.extremeClaim} uses the attained maximum, the
-positivity of h\_n beyond a common cutoff, and the union bound with
-failure budgets δ/2 for the two tails. The proof establishes Theorem 2.
+positivity of \(h_n\) beyond a common cutoff, and the union bound with
+failure budgets \(\delta/2\) for the two tails. The proof establishes
+Theorem 2.
 
 \subsection{8. Proof of Theorem 3: finite time
 bins}\label{proof-of-theorem-3-finite-time-bins}
@@ -605,15 +619,16 @@ bins}\label{proof-of-theorem-3-finite-time-bins}
 \subsubsection{8.1 Masked hit probabilities at a rational interior
 time}\label{masked-hit-probabilities-at-a-rational-interior-time}
 
-Fix 0\textless α\textless1 rational, m=floor(αn), and restrict all bins
-to times 1,\ldots,m. Use \emph{prefix} rates
-λ'\emph{j=\textbar B\_j∩{[}1,m{]}\textbar/n; the denominator remains the
-full n.~Fix distinct marked sites v\_i, i∈I, and nonnegative integers
-a}\{ij\}, with total order R=Σ\_\{i,j\}a\_\{ij\}. A binomial-moment
-expansion labels R required visits, each with its designated site and
-bin, and sums joint hits over injective allocations e of those labels to
-positive times. Noninjective allocations are excluded by disjointness of
-sites and the deterministic partition. The exact identity is
+Fix rational \(0<\alpha<1\), let \(m=\lfloor\alpha n\rfloor\), and
+restrict all bins to times \(1,\ldots,m\). Use \emph{prefix} rates
+\(\lambda'_j=|B_j\cap[1,m]|/n\); the denominator remains the full \(n\).
+Fix distinct marked sites \(v_i\), \(i\in I\), and nonnegative integers
+\(a_{ij}\), with total order \(R=\sum_{i,j}a_{ij}\). A binomial-moment
+expansion labels \(R\) required visits, each with its designated site
+and bin, and sums joint hits over injective allocations \(e\) of those
+labels to positive times. Noninjective allocations are excluded by
+disjointness of sites and the deterministic partition. The exact
+identity is
 
 \[
 \mathbb E\prod_{i,j}\binom{X_{v_i}(j)}{a_{ij}}
@@ -621,32 +636,34 @@ sites and the deterministic partition. The exact identity is
 \sum_{e:\,\mathrm{Fits}(B,e)}\Pr(\text{all labeled hits}).
 \]
 
-Here all X refer to the prefix, and the deterministic mask Fits allows
-only assignments to the designated bins. The uniform hit estimates from
-the base proof imply the \emph{summed} absolute error
+Here all \(X\) refer to the prefix, and the deterministic mask
+\(\mathrm{Fits}\) allows only assignments to the designated bins. The
+uniform hit estimates from the base proof imply the \emph{summed}
+absolute error
 
 \[
 \sum_{e:\,\text{injective}}\left|\Pr(\text{all labeled hits})-n^{-R}\right|\to0
 \]
 
-at each fixed R, uniformly over targets and schedules. The short-gap
-part has O\_R(n\^{}\{R-1\}) allocations with bounded n\^{}R-scaled
+at each fixed \(R\), uniformly over targets and schedules. The short-gap
+part has \(O_R(n^{R-1})\) allocations with bounded \(n^R\)-scaled
 probability; the separated part has uniform relative error tending to
 zero. Applying any deterministic mask cannot increase this bound. In
 particular no lower bound on the size of a bin is needed.
 
-The count U of unrestricted allocations fitting the bin labels is the
-product of their bin sizes, with multiplicity. The number of compatible
-injective allocations differs from U by at most the number of
-noninjective allocations into the prefix. After division by n\^{}R, the
-proved error bound is R²/n.~This gives the uniform mixed binomial-moment
-estimate with target
+The count \(U\) of unrestricted allocations fitting the bin labels is
+the product of their bin sizes, with multiplicity. The number of
+compatible injective allocations differs from \(U\) by at most the
+number of noninjective allocations into the prefix. After division by
+\(n^R\), the proved error bound is \(R^2/n\). This gives the uniform
+mixed binomial-moment estimate with target
 
 \[
 \prod_{i,j}\frac{(\lambda'_j)^{a_{ij}}}{a_{ij}!},
 \]
 
-including the R=0 case. See \texttt{FiniteBins.binned\_ordered\_moment},
+including the \(R=0\) case. See
+\texttt{FiniteBins.binned\_ordered\_moment},
 \texttt{FiniteBinsHitSum.uniform\_hit\_l1},
 \texttt{FiniteBinsCounting.fitSet\_rate\_error}, and
 \texttt{FiniteBinsInterior.uniform\_moment}.
@@ -655,9 +672,9 @@ including the R=0 case. See \texttt{FiniteBins.binned\_ordered\_moment},
 cells}\label{invert-joint-moments-and-concentrate-empirical-cells}
 
 To invert these moments the development avoids an unproved
-moment-determinacy principle. For nonnegative weights w on a finite
-sample space, the count-j indicator is a weighted absence event: take
-W=w·binom(X,j) and Y=max(X−j,0). Then
+moment-determinacy principle. For nonnegative weights \(w\) on a finite
+sample space, the count-\(j\) indicator is a weighted absence event:
+take \(W=w\binom Xj\) and \(Y=\max(X-j,0)\). Then
 
 \[
 \mathbb E[W\,\mathbf1_{\{Y=0\}}]=\mathbb E[w\,\mathbf1_{\{X=j\}}],
@@ -673,7 +690,7 @@ nonnegative. \texttt{FiniteBinsAtoms.vector\_atom\_limit} proves the
 resulting arbitrary finite-vector atom law, allowing zero limiting
 means.
 
-The varying rate vectors lie in the compact cube {[}0,1{]}\^{}d.~If
+The varying rate vectors lie in the compact cube \([0,1]^d\). If
 uniformity about the actual rates failed for some fixed vector atom, a
 bad sequence of schedules, marked sites and bin assignments would have a
 subsequence with convergent rate vectors. The mixed moments and atom
@@ -684,43 +701,48 @@ target and contradicts the fixed discrepancy. This is
 arbitrary fixed numbers of sites and bins at rational interior
 densities.
 
-For a fixed count vector x put p=∏\_j Pois(λ'\_j)\{x\_j\} and let P(x)
+For a fixed count vector \(x\) put
+\(p=\prod_j\operatorname{Pois}(\lambda'_j)(\{x_j\})\) and let \(P(x)\)
 be the empirical prefix mass. One-site atom estimates control
-E{[}P(x){]}−p, and two-distinct-site joint atom estimates control
-E{[}P(x)\^{}2{]}−p² except for the diagonal contribution of size at most
-1/n.~For example if the atom errors are ≤η and 1/n≤η, the proved cell
-MSE is ≤4η. Cauchy--Schwarz then yields E\textbar P(x)−p\textbar→0
-uniformly. The two-site probabilities use the \textbf{same} ordering,
-not independent copies of the walk (\texttt{FiniteBinsEmpirical},
+\(\mathbb E[P(x)]-p\), and two-distinct-site joint atom estimates
+control \(\mathbb E[P(x)^2]-p^2\) except for the diagonal contribution
+of size at most \(1/n\). For example if the atom errors are \(\le\eta\)
+and \(1/n\le\eta\), the proved cell MSE is \(\le4\eta\). Cauchy--Schwarz
+then yields \(\mathbb E|P(x)-p|\to0\) uniformly. The two-site
+probabilities use the \textbf{same} ordering, not independent copies of
+the walk (\texttt{FiniteBinsEmpirical},
 \texttt{FiniteBinsInteriorCell}).
 
 \subsubsection{8.3 Restore the terminal suffix before truncating the
 vector
 law}\label{restore-the-terminal-suffix-before-truncating-the-vector-law}
 
-Fix a full bin assignment B and compare its counts with the prefix
-without changing the schedule or ordering. At most n−m sites have any
-additional suffix visit, so every empirical cell changes by at most
-ρ=(n−m)/n pathwise. Each Poisson rate changes by at most ρ, and the
-scalar bound on the difference of Poisson atom probabilities implies a
-product-atom difference of at most dρ by telescoping the product. Thus
-full-time cell error is bounded by prefix cell error plus (1+d)ρ. This
-is the explicit bound in \texttt{FiniteBinsSuffix} and
-\texttt{FiniteBinsMain.endpoint\_cell\_abs}. Choose α=(k+1)/(k+2) with k
-fixed sufficiently large depending on d and the desired error, then
-n≥k+2 ensures ρ≤2/(k+2). The uniform interior result now gives full-time
-cell convergence. There is no terminal fixed-site Poisson assumption.
+Fix a full bin assignment \(B\) and compare its counts with the prefix
+without changing the schedule or ordering. At most \(n-m\) sites have
+any additional suffix visit, so every empirical cell changes by at most
+\(\rho=(n-m)/n\) pathwise. Each Poisson rate changes by at most
+\(\rho\), and the scalar bound on the difference of Poisson atom
+probabilities implies a product-atom difference of at most \(d\rho\) by
+telescoping the product. Thus full-time cell error is bounded by prefix
+cell error plus \((1+d)\rho\). This is the explicit bound in
+\texttt{FiniteBinsSuffix} and
+\texttt{FiniteBinsMain.endpoint\_cell\_abs}. Choose
+\(\alpha=(k+1)/(k+2)\) with \(k\) fixed sufficiently large depending on
+\(d\) and the desired error, then \(n\ge k+2\) ensures
+\(\rho\le2/(k+2)\). The uniform interior result now gives full-time cell
+convergence. There is no terminal fixed-site Poisson assumption.
 
-Finally, outside {[}0,J{]}\^{}d a site has at least J+1 total visits,
-since one of its coordinate counts exceeds J. The aggregate number of
-visits over all sites is exactly n.~Therefore full-time empirical tail
-mass outside this box is at most 1/(J+1) for \emph{each} ordering. The
-positive-excess sum on the tail is bounded by this empirical mass,
-irrespective of the Poisson tail. The head contains at most (J+1)\^{}d
-cells. Choose J first so the tail bound is at most ε/2, then use the
-finitely many uniform full-time cell bounds, each with tolerance
-ε/{[}2(J+1)\^{}d{]}. This proves the displayed finite-sum claim,
-uniformly in all bins, as in \texttt{FiniteBinsTail.binTV\_truncate} and
+Finally, outside \([0,J]^d\) a site has at least \(J+1\) total visits,
+since one of its coordinate counts exceeds \(J\). The aggregate number
+of visits over all sites is exactly \(n\). Therefore full-time empirical
+tail mass outside this box is at most \(1/(J+1)\) for \emph{each}
+ordering. The positive-excess sum on the tail is bounded by this
+empirical mass, irrespective of the Poisson tail. The head contains at
+most \((J+1)^d\) cells. Choose \(J\) first so the tail bound is at most
+\(\varepsilon/2\), then use the finitely many uniform full-time cell
+bounds, each with tolerance \(\varepsilon/[2(J+1)^d]\). This proves the
+displayed finite-sum claim, uniformly in all bins, as in
+\texttt{FiniteBinsTail.binTV\_truncate} and
 \texttt{FiniteBinsMain.empirical\_product\_poisson}.
 
 \subsection{9. Related work and scope}\label{related-work-and-scope}
@@ -772,6 +794,9 @@ endpoint fixed-site Poisson laws, growing-dimensional bins, second-order
 maximum laws nor quantitative rates beyond the stated proof estimates
 are claimed as main results. See the repository's README and AUDIT.md
 for exact declaration names and replay instructions.
+
+\textbf{License.} The manuscript is distributed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 
 \subsection{References}\label{references}
 
