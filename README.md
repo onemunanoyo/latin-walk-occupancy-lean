@@ -28,10 +28,15 @@ bash scripts/replay.sh
 
 Do not run `lake update` for a pinned replay. The replay checks every copied file's Git blob digest, builds the complete project, rejects proof placeholders and custom axioms, and prints axiom dependencies for all seven key declarations. The permitted axioms are only `Classical.choice`, `propext`, and `Quot.sound`.
 
-The source files and dependency lock are byte-for-byte copies of a successful research build (source commit `0dcad580685204386e52b720e0a208455f2cdd9e`, 8089 build jobs). The independent repository's own CI is the reproducibility check for this release. No human peer review is claimed. See [SOURCE-BLOBS.txt](SOURCE-BLOBS.txt) for the exact file identities.
+The source files and dependency lock are byte-for-byte copies of a successful research build (source commit `0dcad580685204386e52b720e0a208455f2cdd9e`, 8089 build jobs). The [independent repository's replay](https://github.com/onemunanoyo/latin-walk-occupancy-lean/actions/runs/53167809839) also passed all 8089 build jobs and the seven-declaration axiom audit at commit `67b429dd88de6524d6429b42b1eb08124e56a8b8`. No human peer review is claimed. See [SOURCE-BLOBS.txt](SOURCE-BLOBS.txt) for the exact file identities.
 
 ## Paper
 
 `paper/main.md` is the manuscript source, and `paper/main.tex` is the standalone LaTeX version. Build via `bash scripts/build-paper.sh` with Pandoc and XeLaTeX installed.
 
 The PDF in this repository was generated from the LaTeX source and compiled successfully with XeLaTeX (12 pages).
+
+## License
+
+- The manuscript and its source (`paper/main.pdf`, `paper/main.tex`, `paper/main.md`) are licensed under [CC BY 4.0](paper/LICENSE). For attribution, cite the manuscript title and the [onemunanoyo/latin-walk-occupancy-lean repository](https://github.com/onemunanoyo/latin-walk-occupancy-lean), link the license, and indicate any changes.
+- The original Lean source, scripts, and other repository files are licensed under the [Apache License, Version 2.0](LICENSE), except where otherwise indicated. Third-party dependencies retain their own licenses.
