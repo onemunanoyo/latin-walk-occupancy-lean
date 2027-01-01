@@ -1,7 +1,8 @@
-# Git blob SHA-1 of files copied byte-for-byte from the checked source snapshot
-# Source commit: 0dcad580685204386e52b720e0a208455f2cdd9e
+# Git blob SHA-1 of exact checked source files and dependency lock
+# Original source commit: 0dcad580685204386e52b720e0a208455f2cdd9e
+# Extended checked source commit: c625277451e65f20696899462e9d2f4268df1ed7
 7288afa0844c84cf62ff0bfd13fadccabd94c43a  .gitignore
-f062d84034071d5d7cbbde1efcd5a4d7f0f6ac25  FiniteGroupBirthday.lean
+705107c0d9b0d6954c8fc482cf89a38b07a007c1  FiniteGroupBirthday.lean
 ebd533c0a1971260fd64bb93ce669a42a8a56731  FiniteGroupBirthday/Atoms.lean
 fa65300651fc090d30f73cf2b8c05b628ee561a1  FiniteGroupBirthday/Definitions.lean
 65548e1f59bfe9936eec5b7dbc4766d622dcd3a0  FiniteGroupBirthday/Hybrid.lean
@@ -48,6 +49,7 @@ b770d401257263dc40ecdf98b24f218f0bba4022  FiniteGroupBirthday/Latin/Stronger/Ext
 eddd31892d1e0c6c3c87fd6912d793ef1ff6453c  FiniteGroupBirthday/Latin/Stronger/ExtremeLowerSecondMoment.lean
 1a60e45d394a3b74455742751062021e28ac616e  FiniteGroupBirthday/Latin/Stronger/ExtremeLowerTwoTerms.lean
 040e327bb572002e48e77e866213319ef7a506a7  FiniteGroupBirthday/Latin/Stronger/ExtremeMain.lean
+451a644882ee56b5661d720b9b6970b6ff71f96c  FiniteGroupBirthday/Latin/Stronger/ExtremeTransport.lean
 c489f668add1b3e98b366982342e81bfc1c331a1  FiniteGroupBirthday/Latin/Stronger/ExtremeUpper.lean
 47766149dbf2f57aa4bf005482a66dc73ef414d6  FiniteGroupBirthday/Latin/Stronger/ExtremeUpperEnvelope.lean
 994d53b2ca95504fed78ad8575288835fcb4ade3  FiniteGroupBirthday/Latin/Stronger/ExtremeUpperHazard.lean
@@ -60,8 +62,12 @@ a82fb0ad15fa3553789c0447748b69e225c42faf  FiniteGroupBirthday/Latin/Stronger/Fin
 591689954b3beae98dc45e43e113b1e693e018d7  FiniteGroupBirthday/Latin/Stronger/FiniteBinsInterior.lean
 44a54e89c39c963becf19adabbc4bd998ef85d7b  FiniteGroupBirthday/Latin/Stronger/FiniteBinsInteriorCell.lean
 31a780480443333e7b998585a4aa923d66af1878  FiniteGroupBirthday/Latin/Stronger/FiniteBinsMain.lean
+3c401143bfb435cf0aaf5368eb59f0cf8653ab78  FiniteGroupBirthday/Latin/Stronger/FiniteBinsProbability.lean
 c33b8dc2e4278e83f10a5a8fdaf0eb0530a3c9d9  FiniteGroupBirthday/Latin/Stronger/FiniteBinsSuffix.lean
+c7014703b989a930ccd1b01d11e88b6ab5b86885  FiniteGroupBirthday/Latin/Stronger/FiniteBinsTV.lean
 a20bd920a161dfc82745c6de43f9c691aecb2276  FiniteGroupBirthday/Latin/Stronger/FiniteBinsTail.lean
+ce6cac7ea7ffb865a0cb1f84cae77ad7ff35a0ed  FiniteGroupBirthday/Latin/Stronger/FiniteBinsTransport.lean
+d2d83d5456e9f13ac9a00082c2e9b942bcbcf02a  FiniteGroupBirthday/Latin/Stronger/RealInterior.lean
 91eda2bac899cecc99b05d965a774819e58c5821  FiniteGroupBirthday/Latin/TV.lean
 7b2d0163676c038ecb7f82933c3788499186643b  FiniteGroupBirthday/Latin/UniformMomentBridge.lean
 6e398097fe43306cc3a3484a005dfd5befa31ad4  lake-manifest.json

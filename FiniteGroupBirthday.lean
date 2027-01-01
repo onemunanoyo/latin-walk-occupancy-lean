@@ -41,3 +41,9 @@ import FiniteGroupBirthday.Latin.ActualHitBounds
 import FiniteGroupBirthday.Latin.MainTheorem
 import FiniteGroupBirthday.Latin.Stronger.ExtremeMain
 import FiniteGroupBirthday.Latin.Stronger.FiniteBinsMain
+
+import FiniteGroupBirthday.Latin.Stronger.RealInterior
+import FiniteGroupBirthday.Latin.Stronger.ExtremeTransport
+import FiniteGroupBirthday.Latin.Stronger.FiniteBinsTransport
+import FiniteGroupBirthday.Latin.Stronger.FiniteBinsProbability
+import FiniteGroupBirthday.Latin.Stronger.FiniteBinsTV

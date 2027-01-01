@@ -43,7 +43,7 @@ $$
 \longrightarrow0\quad\text{in }L^2.
 $$
 
-**Auxiliary site limit (paper argument).** For every fixed $0<\alpha<1$, every fixed integer $b\ge1$, and $m=\lfloor\alpha n\rfloor$, the visit counts at any $b$ distinct prescribed states converge jointly to independent Poisson variables of mean $\alpha$, uniformly over choices of these states, tables and starting states.
+**Auxiliary site limit (Lean checked joint atom contract).** For every fixed $0<\alpha<1$, every fixed integer $b\ge1$, and $m=\lfloor\alpha n\rfloor$, the visit counts at any $b$ distinct prescribed states converge jointly to independent Poisson variables of mean $\alpha$, uniformly over choices of these states, tables and starting states.
 
 **Corollary (finite groups; Lean checked).** Set $F_t(s,c)=sc$ in any finite group of order $n$, with $s_0=e$. Then $N_n/n\to1-e^{-1}$ in $L^2$, without a commutativity assumption.
 
@@ -217,11 +217,11 @@ $$
 \mathbb E\left[d_{\rm TV}\left(P_{n,B},\bigotimes_i\operatorname{Pois}(\lambda_i)\right)\right]\le\varepsilon.
 $$
 
-Indeed, both laws are normalized, $P_{n,B}$ has support in the displayed finite box, and outside it $P_{n,B}-Q_{n,B}\le0$. The sum of positive excesses therefore equals the supremum of absolute event-probability differences, attained on $\{x:P_{n,B}(x)>Q_{n,B}(x)\}$. Unlike the base scalar histogram theorem, this vector event-supremum identity has not separately been exported as a Lean theorem. The checked conclusion uses the exact positive-excess expression, not an approximation that discards the Poisson tail.
+Indeed, both laws are normalized, $P_{n,B}$ has support in the displayed finite box, and outside it $P_{n,B}-Q_{n,B}\le0$. The sum of positive excesses therefore equals the supremum of absolute event-probability differences, attained on $\{x:P_{n,B}(x)>Q_{n,B}(x)\}$. The vector probability normalization, attained event supremum and its equality to the positive-excess sum are separately checked in Lean, as is uniform convergence expressed using the event supremum. This is not an approximation that discards the Poisson tail.
 
 The result concerns the **empirical** law over all sites, and compares against a moving product law even when the bin proportions have no limit. For interval partitions it describes the increments of a typical site's local counting process at any fixed finite set of times. It does not identify the full-time law of every prescribed site, establish a process-space Wasserstein theorem, or allow $d$ to grow with $n$.
 
-Both results use canonical $\mathrm{Fin}\,n$ state/color sets in Lean. Relabeling arbitrary finite sets by independent bijections preserves all relevant counts and the full ordering law (as in the base manuscript). The exact stronger declarations use canonical labels; the corresponding separately named relabeled or finite-group stronger corollaries have not been exported. At the mathematical level, group multiplication with start identity is an immediate specialization, without commutativity.
+The principal statements use canonical $\mathrm{Fin}\,n$ state/color sets in Lean. Independent bijections preserve all relevant counts and the full ordering law. The stronger results now also have separately exported and checked transport theorems for arbitrary finite labels and for finite groups, without commutativity.
 
 ## 7. Proof of Theorem 2: maximum load
 
@@ -348,7 +348,7 @@ Poisson occupancy, higher-order coincidences, and the maximum-load scale are cla
 
 ## 10. Formal verification
 
-The exact exported Lean contracts appear in `MainTheorem.lean`, `ExtremeMain.lean`, and `FiniteBinsMain.lean` under the project's Latin source hierarchy. The complete source closure and pinned dependency manifest accompany this paper. The scalar TV event-supremum equivalence is machine-checked; for finite bins the literal checked expression is the positive-excess sum, and its equivalence to ordinary TV follows from probability normalization as explained above. The auxiliary fixed-site statement at arbitrary real interior density is a paper argument, not a separately exported checked declaration. Neither endpoint fixed-site Poisson laws, growing-dimensional bins, second-order maximum laws nor quantitative rates beyond the stated proof estimates are claimed as main results. See the repository's README and AUDIT.md for exact declaration names and replay instructions.
+The three principal results are exported in `MainTheorem.lean`, `ExtremeMain.lean` and `FiniteBinsMain.lean`. `RealInterior.lean` checks the exact real interior-density joint atom contract. `FiniteBinsProbability.lean` and `FiniteBinsTV.lean` check normalization and the event-supremum form of Theorem 3. `ExtremeTransport.lean` and `FiniteBinsTransport.lean` check transport to finite labels and groups. The pinned replay audits 17 principal and seven supporting declarations. We do not assert terminal prescribed-site Poisson laws, growing-dimensional bins, second-order maximum laws or further quantitative rates. See the README and AUDIT.md for exact declarations and replay instructions.
 
 **License.** The manuscript is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
