@@ -1,0 +1,23 @@
+name: Verify Lean theorems
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['FiniteGroupBirthday.lean', 'FiniteGroupBirthday/**', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'SOURCE-BLOBS.txt', 'scripts/replay.sh', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['FiniteGroupBirthday.lean', 'FiniteGroupBirthday/**', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'SOURCE-BLOBS.txt', 'scripts/replay.sh', '.github/workflows/lean.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+      - run: bash scripts/replay.sh
